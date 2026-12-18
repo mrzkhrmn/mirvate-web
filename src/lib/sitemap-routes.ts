@@ -8,7 +8,8 @@ import path from "node:path";
  * - /projects — noIndex placeholder
  * - /api/* — non-page endpoints
  * - /en/* — English routes do not exist yet
- * - Service detail URLs — only /services#slug anchors exist; hash URLs are not sitemap entries
+ * - Hash URLs (/services#slug) — not sitemap entries; detail pages are listed
+ *   separately from SERVICE_PAGES in sitemap.ts
  */
 export type StaticSitemapRoute = {
   path: string;
@@ -61,6 +62,12 @@ export const INDEXABLE_STATIC_ROUTES: StaticSitemapRoute[] = [
     path: "/security",
     sourceFiles: ["src/app/(website)/security/page.tsx"],
   },
+];
+
+/** `/services/[slug]` detay sayfaları için lastmod kaynak dosyaları. */
+export const SERVICE_PAGE_SOURCE_FILES = [
+  "src/features/services/content.ts",
+  "src/app/(website)/services/[slug]/page.tsx",
 ];
 
 export function resolveRepoPath(relativePath: string) {

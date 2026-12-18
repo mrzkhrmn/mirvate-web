@@ -1,0 +1,78 @@
+---
+title: "PCB Tasarım Süreci: Gereksinimden Üretim Dosyalarına"
+description: "Elektronik kart tasarımında şema, yerleşim ve üretim dosyası adımları; prototipte sık yapılan hatalar ve nasıl önlenecekleri."
+date: "2026-12-18"
+category: "Elektronik"
+author: "MIRVATE Engineering"
+slug: "pcb-tasarim-sureci"
+---
+
+Bir PCB tasarımının kalitesi, çoğunlukla çizime başlamadan önce verilen kararlarla belirlenir. Bu yazıda [elektronik kart ve PCB tasarımı](/services/elektronik-kart-pcb-tasarimi) sürecini adım adım ve prototipte sık görülen hatalarla birlikte özetliyoruz.
+
+## 1. Gereksinimlerin netleştirilmesi
+
+Tasarıma başlamadan önce şu soruların cevabı yazılı olmalıdır:
+
+- Ürün ne yapacak, hangi giriş ve çıkışlara ihtiyaç duyacak?
+- Güç nereden gelecek (batarya, adaptör, USB) ve hedef tüketim nedir?
+- Çalışma ortamı nedir (sıcaklık, titreşim, nem, toz)?
+- Kart boyutu ve mekanik kısıtlar nelerdir?
+- Hedef maliyet ve üretim adedi nedir?
+- Hangi haberleşme arayüzleri gerekli (USB, UART, Wi-Fi, BLE, CAN vb.)?
+
+Bu girdiler hem mikrodenetleyici seçimini hem de katman sayısı gibi kart mimarisi kararlarını etkiler. Mikrodenetleyici seçimi için [STM32 mi ESP32 mi?](/insights/stm32-esp32-secimi) yazımıza göz atabilirsiniz.
+
+## 2. Blok diyagramı ve bileşen seçimi
+
+Sistemi bloklara ayırın: güç, işlemci, sensörler, haberleşme, arayüzler. Her blok için bileşen seçerken yalnızca teknik özelliğe değil, şunlara da bakın:
+
+- Bileşenin tedarik edilebilirliği ve alternatifleri
+- Paket tipi: elle lehimlenebilir mi, otomatik dizgiye uygun mu?
+- Üretici dokümantasyonunun ve referans tasarımlarının kalitesi
+
+Tek kaynaklı veya temini zor bir bileşen, tasarım doğru olsa bile projeyi geciktirebilir.
+
+## 3. Devre şeması
+
+Şema yalnızca bağlantıları göstermez, tasarımın dokümantasyonudur. İyi bir şemada:
+
+- Bloklar mantıksal olarak ayrılmıştır, net isimlendirilmiş sinyaller kullanılır.
+- Her entegre için veri sayfasındaki önerilen ayrıştırma kapasitörleri ve bağlantılar yer alır.
+- Programlama ve hata ayıklama konnektörü ile test noktaları unutulmamıştır.
+
+Şemayı çizdikten sonra elektriksel kural kontrolü (ERC) çalıştırın ve bir başka kişiye gözden geçirtin.
+
+## 4. PCB yerleşimi (layout)
+
+Yerleşimde sıra genellikle şöyledir: konnektörler ve mekanik kısıtlar, kritik bileşenler, güç bölümü, sonra diğer bileşenler. Dikkat edilecek başlıca noktalar:
+
+- Ayrıştırma kapasitörlerini ilgili entegre pinine mümkün olduğunca yakın yerleştirmek
+- Güç ve toprak dönüş yollarını kısa ve geniş tutmak
+- Hassas analog sinyalleri gürültülü anahtarlama devrelerinden uzak tutmak
+- Yüksek akım taşıyan izlerde yeterli genişlik ve ısı dağılımını sağlamak
+
+Yerleşimden sonra tasarım kuralı kontrolü (DRC) ile üretici kapasitesine uygunluk doğrulanır.
+
+## 5. Üretim dosyaları
+
+Üretime gönderilecek paket genellikle şunları içerir:
+
+- Gerber dosyaları (bakır, lehim maskesi, serigrafi, kart kenarı)
+- Delik (drill) dosyası
+- BOM (bileşen listesi, referanslar, üretici kodları)
+- Yerleşim (pick-and-place) dosyası
+- Montaj çizimi ve özel notlar
+
+Dosyaları göndermeden önce üretici önizleme araçlarıyla kontrol etmek, ciddi hataları baştan yakalar. Dizgi tarafı için [PCB ve SMD/THT dizgi koordinasyonu](/services/pcb-smd-dizgi) sayfamıza bakabilirsiniz.
+
+## Prototipte sık yapılan hatalar
+
+1. **Test noktası ve programlama erişimi unutmak:** Kart gelince firmware yüklemek veya sinyal ölçmek zorlaşır.
+2. **Bileşen ayak izini (footprint) doğrulamamak:** Veri sayfasıyla karşılaştırmadan kullanılan ayak izi, kartın tamamını riske atar.
+3. **Güç tasarımını hafife almak:** Başlangıç akımları ve ani yük değişimleri regülatör seçiminde hesaba katılmalıdır.
+4. **Revizyon payı bırakmamak:** İlk prototip nadiren mükemmeldir; değişiklik yapılabilecek esneklik bırakın.
+5. **Yazılımı geç dahil etmek:** Pin atamaları ve çevre birimi seçimleri, firmware ihtiyaçlarıyla birlikte planlanmalıdır. Bu nedenle [gömülü yazılım](/services/gomulu-yazilim-gelistirme) ile donanımı birlikte ilerletmek maliyeti düşürür.
+
+## Sonuç
+
+Sağlam bir PCB tasarımı; net gereksinim, dikkatli bileşen seçimi, disiplinli şema ve yerleşim, kontrollü üretim dosyalarından oluşur. Prototipten önce yapılan her kontrol, sonradan yapılacak revizyondan daha ucuzdur. Elektronik ürün projeniz için [Ar-Ge sürecimiz](/services/urun-ar-ge) hakkında bilgi alabilirsiniz.

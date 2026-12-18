@@ -91,7 +91,7 @@ export default async function InsightArticlePage({ params }: Props) {
             {post.author}
           </p>
 
-          <div className="prose-invert mt-10 space-y-4 text-on-surface-variant [&_h2]:mt-8 [&_h2]:font-[family-name:var(--font-headline)] [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-on-surface [&_li]:ml-5 [&_li]:list-disc [&_ol]:ml-5 [&_ol]:list-decimal [&_p]:leading-7 [&_strong]:text-on-surface">
+          <div className="prose-invert mt-10 space-y-4 text-on-surface-variant [&_h2]:mt-8 [&_h2]:font-[family-name:var(--font-headline)] [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-on-surface [&_li]:ml-5 [&_li]:list-disc [&_ol]:ml-5 [&_ol]:list-decimal [&_p]:leading-7 [&_strong]:text-on-surface [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_h3]:mt-6 [&_h3]:font-[family-name:var(--font-headline)] [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-on-surface">
             <MDXRemote source={post.content} />
           </div>
 

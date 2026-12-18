@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   Cpu,
   Smartphone,
@@ -20,6 +21,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { getServiceDetailPath } from "@/features/services/content";
 import { SERVICES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -71,10 +73,15 @@ function ServiceCard({
 }) {
   const Icon = iconMap[service.icon];
   const isViolet = service.accent === "violet";
+  const detailPath = getServiceDetailPath(service.slug);
+  const titleClass = cn(
+    "mb-2 font-[family-name:var(--font-headline)] text-xl font-semibold text-on-surface transition-colors",
+    isViolet ? "group-hover:text-secondary-fixed" : "group-hover:text-primary",
+  );
 
   return (
     <Reveal delay={index * 0.04}>
-      <article className="group flex min-h-[260px] flex-col justify-between rounded-xl bg-surface-container-low p-6 transition-all hover:bg-surface-container">
+      <article className="group relative flex min-h-[260px] flex-col justify-between rounded-xl bg-surface-container-low p-6 transition-all hover:bg-surface-container">
         <div>
           <div
             className={cn(
@@ -84,15 +91,17 @@ function ServiceCard({
           >
             <Icon className="h-[22px] w-[22px]" />
           </div>
-          <h3
-            className={cn(
-              "mb-2 font-[family-name:var(--font-headline)] text-xl font-semibold text-on-surface transition-colors",
-              isViolet
-                ? "group-hover:text-secondary-fixed"
-                : "group-hover:text-primary",
+          <h3 className={titleClass}>
+            {detailPath ? (
+              <Link
+                href={detailPath}
+                className="after:absolute after:inset-0 after:content-['']"
+              >
+                {service.title}
+              </Link>
+            ) : (
+              service.title
             )}
-          >
-            {service.title}
           </h3>
           <p className="text-[13px] leading-5 text-on-surface-variant">
             {service.description}

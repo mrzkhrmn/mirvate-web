@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
 import { SITE, SERVICES, SEO_KEYWORDS } from "./constants";
+import { getServiceDetailPath } from "@/features/services/content";
 
 const DEFAULT_OG_PATH = "/opengraph-image";
+
+/** Detay sayfası varsa onu, yoksa `/services#slug` bağlantısını döndürür. */
+function servicePath(serviceSlug: string) {
+  return getServiceDetailPath(serviceSlug) ?? `/services#${serviceSlug}`;
+}
+
+/** Service şeması `@id` değeri; detay sayfası varsa `#service` ile biter. */
+function serviceSchemaId(serviceSlug: string) {
+  const detail = getServiceDetailPath(serviceSlug);
+  return detail ? `${detail}#service` : `/services#${serviceSlug}`;
+}
 
 type PageMetaInput = {
   title: string;
@@ -171,7 +183,7 @@ export function organizationJsonLd() {
           "@type": "Service",
           name: service.title,
           description: service.description,
-          url: absoluteUrl(`/services#${service.slug}`),
+          url: absoluteUrl(servicePath(service.slug)),
           provider: { "@id": absoluteUrl("/#organization") },
           areaServed: "TR",
           serviceType: service.title,
@@ -239,15 +251,35 @@ export function servicesJsonLd() {
       position: index + 1,
       item: {
         "@type": "Service",
-        "@id": absoluteUrl(`/services#${service.slug}`),
+        "@id": absoluteUrl(serviceSchemaId(service.slug)),
         name: service.title,
         description: service.description,
-        url: absoluteUrl(`/services#${service.slug}`),
+        url: absoluteUrl(servicePath(service.slug)),
         provider: { "@id": absoluteUrl("/#organization") },
         areaServed: "TR",
         serviceType: service.title,
       },
     })),
+  };
+}
+
+/** Tek hizmet detay sayfası için Service şeması (`servicesJsonLd` ile aynı @id). */
+export function serviceJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": absoluteUrl(`${input.path}#service`),
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    provider: { "@id": absoluteUrl("/#organization") },
+    areaServed: { "@type": "Country", name: "Turkey" },
+    serviceType: input.serviceType,
   };
 }
 

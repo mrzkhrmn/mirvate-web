@@ -49,14 +49,14 @@ export const NAV_LINKS = [
 ] as const;
 
 export const FOOTER_SERVICES = [
-  { href: "/services#custom-software", label: "Özel Yazılım Geliştirme" },
-  { href: "/services#mobile", label: "Mobil Uygulama" },
-  { href: "/services#web-saas", label: "Web & SaaS" },
-  { href: "/services#electronics-design", label: "Elektronik Kart & PCB" },
-  { href: "/services#embedded-software", label: "Gömülü Yazılım" },
-  { href: "/services#product-rd", label: "Ürün Ar-Ge" },
-  { href: "/services#pcb-assembly", label: "PCB & Dizgi" },
-  { href: "/services#backend-api", label: "Backend & API" },
+  { href: "/services/ozel-yazilim-gelistirme", label: "Özel Yazılım Geliştirme" },
+  { href: "/services/mobil-uygulama-gelistirme", label: "Mobil Uygulama" },
+  { href: "/services/web-uygulamasi-gelistirme", label: "Web & SaaS" },
+  { href: "/services/elektronik-kart-pcb-tasarimi", label: "Elektronik Kart & PCB" },
+  { href: "/services/gomulu-yazilim-gelistirme", label: "Gömülü Yazılım" },
+  { href: "/services/urun-ar-ge", label: "Ürün Ar-Ge" },
+  { href: "/services/pcb-smd-dizgi", label: "PCB & Dizgi" },
+  { href: "/services/backend-api-gelistirme", label: "Backend & API" },
 ] as const;
 
 export const FOOTER_EXPLORE = [

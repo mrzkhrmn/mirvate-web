@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/features/insights/lib/posts";
+import { SERVICE_PAGES } from "@/features/services/content";
 import { absoluteUrl } from "@/lib/metadata";
 import {
   INDEXABLE_STATIC_ROUTES,
+  SERVICE_PAGE_SOURCE_FILES,
   getLatestMtime,
   insightContentRelativePath,
   maxDate,
@@ -55,5 +57,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   );
 
-  return [...staticEntries, ...postEntries];
+  const serviceEntries: MetadataRoute.Sitemap = SERVICE_PAGES.map((page) => ({
+    url: absoluteUrl(`/services/${page.urlSlug}`),
+    lastModified: getLatestMtime(SERVICE_PAGE_SOURCE_FILES) ?? new Date(),
+  }));
+
+  return [...staticEntries, ...serviceEntries, ...postEntries];
 }

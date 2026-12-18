@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getServiceDetailPath } from "@/features/services/content";
 import { SERVICES } from "@/lib/constants";
 import {
   breadcrumbJsonLd,
@@ -142,6 +143,7 @@ export default function ServicesPage() {
                     {items.map((service) => {
                       const Icon = iconMap[service.icon];
                       const isViolet = service.accent === "violet";
+                      const detailPath = getServiceDetailPath(service.slug);
                       return (
                         <article
                           key={service.slug}
@@ -169,12 +171,22 @@ export default function ServicesPage() {
                               <p className="mt-3 max-w-3xl text-on-surface-variant">
                                 {service.details}
                               </p>
-                              <Link
-                                href={`/contact?type=${service.slug}`}
-                                className="mt-4 inline-flex text-sm font-semibold text-primary-container hover:underline"
-                              >
-                                Bu hizmet için görüşme talep edin →
-                              </Link>
+                              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                                {detailPath ? (
+                                  <Link
+                                    href={detailPath}
+                                    className="inline-flex text-sm font-semibold text-primary hover:underline"
+                                  >
+                                    Hizmet detaylarını inceleyin →
+                                  </Link>
+                                ) : null}
+                                <Link
+                                  href={`/contact?type=${service.slug}`}
+                                  className="inline-flex text-sm font-semibold text-primary-container hover:underline"
+                                >
+                                  Bu hizmet için görüşme talep edin →
+                                </Link>
+                              </div>
                             </div>
                           </div>
                         </article>

@@ -1,0 +1,56 @@
+---
+title: "STM32 mi ESP32 mi? Mikrodenetleyici Seçimi İçin Pratik Rehber"
+description: "Yeni bir elektronik ürün için STM32 ve ESP32 arasında karar verirken bakılacak kriterler: bağlantı, çevre birimleri, güç, ekosistem ve maliyet."
+date: "2026-12-18"
+category: "Elektronik"
+author: "MIRVATE Engineering"
+slug: "stm32-esp32-secimi"
+---
+
+STM32 ve ESP32, gömülü ürünlerde en sık karşılaştırılan iki platformdur. "Hangisi daha iyi?" sorusunun tek cevabı yoktur; doğru seçim ürünün ihtiyaçlarına bağlıdır. Bu yazıda karar verirken bakılacak kriterleri özetliyoruz.
+
+## İki platform kısaca
+
+**STM32**, STMicroelectronics tarafından üretilen, ağırlıklı olarak ARM Cortex-M çekirdekli geniş bir mikrodenetleyici ailesidir. Düşük güçten yüksek performansa kadar çok sayıda seri ve paket seçeneği vardır.
+
+**ESP32**, Espressif tarafından üretilen ve ailenin çoğu üyesinde Wi-Fi ve/veya Bluetooth Low Energy (BLE) desteği bulunan bir mikrodenetleyici ailesidir. Bağlantılı cihazlar ve IoT ürünlerinde yaygındır. Ailedeki seriler arasında bağlantı ve çekirdek yapısı farklılık gösterir; seçimde kesin modelin veri sayfasına bakmak gerekir.
+
+## Karar kriterleri
+
+### 1. Bağlantı ihtiyacı
+
+Ürün doğrudan Wi-Fi ya da BLE ile haberleşecekse, ESP32 bu özellikleri yerleşik sunduğu için tasarımı sadeleştirir. STM32 ile kablosuz bağlantı için genellikle ayrı bir modül veya kablosuz çözümlü seri (ör. kablosuz destekli STM32 serileri) kullanılır. Ürün kablolu ve endüstriyel bir ortamdaysa bu avantaj önemini yitirebilir.
+
+### 2. Çevre birimleri ve gerçek zamanlı kontrol
+
+Motor kontrolü, hassas zamanlama, çok sayıda ADC/DAC kanalı veya gelişmiş zamanlayıcılar gerekiyorsa, STM32 serileri geniş çevre birimi çeşitliliğiyle öne çıkar. Ürününüzün ihtiyaç duyduğu çevre birimlerini listeleyip adayları bu listeye göre elemek en sağlıklı yoldur.
+
+### 3. Güç tüketimi
+
+Bataryayla çalışan ürünlerde uyku modları ve uyanma süreleri belirleyicidir. Hem STM32 hem ESP32 ailelerinde düşük güç modları vardır; ancak gerçek tüketim, kullanılan modele ve yazılımın yapısına bağlıdır. Hedef tüketim varsa, adayların veri sayfalarındaki rakamları kendi kullanım profilinizle karşılaştırın ve prototipte ölçün.
+
+### 4. Yazılım ekosistemi
+
+- STM32 tarafında ST'nin kendi geliştirme araçları ve kütüphaneleri bulunur.
+- ESP32 tarafında Espressif'in ESP-IDF çerçevesi ve geniş bir topluluk desteği vardır.
+
+Ekibin deneyimi ve proje için gereken ara katmanlar (ağ yığını, dosya sistemi, güvenli güncelleme) bu karar için de önemlidir.
+
+### 5. Maliyet ve tedarik
+
+Birim maliyet, modüle mi yoksa çıplak çipe mi dayandığınıza göre değişir. Seri üretim planlıyorsanız, uzun vadeli tedarik durumunu ve alternatif modelleri üreticinin güncel bilgileriyle kontrol edin.
+
+## Hızlı yönlendirme
+
+- Yerleşik Wi-Fi/BLE ve hızlı prototip gerekiyorsa: genellikle **ESP32**
+- Motor/sürücü kontrolü ve çok sayıda çevre birimi gerekiyorsa: genellikle **STM32**
+- Çok düşük güç ve batarya önceliği varsa: her iki ailede ilgili düşük güç serilerini inceleyin
+- Endüstriyel ve kablolu haberleşme ağırlıklıysa: genellikle **STM32**
+
+Bu liste kaba bir rehberdir; kesin karar için ürünün gereksinimlerine ve adayların güncel veri sayfalarına bakmak gerekir.
+
+## Donanım tasarımıyla birlikte düşünün
+
+Mikrodenetleyici seçimi, kartın güç mimarisini, konnektörlerini ve katman sayısını doğrudan etkiler. Bu yüzden seçimi donanım tasarımına başlamadan önce, [PCB tasarım sürecinin](/insights/pcb-tasarim-sureci) ilk adımında yapmak gerekir.
+
+Seçimi birlikte değerlendirmek isterseniz [gömülü yazılım geliştirme](/services/gomulu-yazilim-gelistirme) ve [elektronik kart tasarımı](/services/elektronik-kart-pcb-tasarimi) hizmetlerimiz için bize ulaşabilirsiniz.
