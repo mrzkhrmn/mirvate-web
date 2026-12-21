@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: https://mirvate.com
+        # NEXT_PUBLIC_API_BASE_URL değerini sunucudaki .env dosyasından okur
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL}
+    container_name: mirvate_web
+    ports:
+      # Yalnızca sunucudaki nginx erişir (mirvate.com -> 127.0.0.1:3001)
+      - "127.0.0.1:3001:3000"
+    # Çalışma zamanı gizli değerleri (.env, git'e girmez):
+    # RESEND_API_KEY, CONTACT_API_KEY, CONTACT_WEBHOOK_URL, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL
+    env_file:
+      - .env
+    restart: unless-stopped
