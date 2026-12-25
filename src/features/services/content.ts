@@ -689,6 +689,760 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     relatedServices: ["electronics-design", "product-rd", "embedded-software"],
     relatedPosts: ["pcb-tasarim-sureci"],
   },
+
+  {
+    serviceSlug: "desktop",
+    urlSlug: "masaustu-uygulama-gelistirme",
+    metaTitle: "Masaüstü Uygulama Geliştirme (Windows, macOS, Linux)",
+    metaDescription:
+      "Electron ile Windows, macOS ve Linux masaüstü uygulama geliştirme: yoğun veri işleme, yerel donanım ve dosya sistemi erişimi, otomatik güncelleme. MIRVATE.",
+    keywords: [
+      "masaüstü uygulama geliştirme",
+      "Electron uygulama geliştirme",
+      "Windows uygulama geliştirme",
+      "macOS uygulama geliştirme",
+      "operasyon masaüstü yazılımı",
+    ],
+    h1: "Masaüstü Uygulama Geliştirme",
+    lead: "Tarayıcının yetmediği yerlerde, yani yoğun veri işleme, yerel donanım erişimi ve çevrimdışı çalışma gerektiğinde, Windows, macOS ve Linux için masaüstü uygulamaları geliştiriyoruz.",
+    sections: [
+      {
+        heading: "Masaüstü uygulama ne zaman doğru tercihtir?",
+        paragraphs: [
+          "Bugün birçok iş uygulaması web üzerinden çalışabilir. Ancak bazı senaryolarda masaüstü uygulaması belirgin avantaj sağlar:",
+        ],
+        bullets: [
+          "Yazıcı, barkod okuyucu, terazi, seri port veya USB cihazlarla doğrudan iletişim gerekiyorsa.",
+          "Büyük dosyalar, yerel veritabanı veya yoğun hesaplama tarayıcı sınırlarını zorluyorsa.",
+          "Bağlantının kesintili olduğu ortamlarda kesintisiz çalışma gerekiyorsa.",
+          "Kullanıcılar gün boyu aynı araçla çalışıyor ve hız, kısayollar, çoklu pencere önemliyse.",
+        ],
+      },
+      {
+        heading: "Electron ve yerel entegrasyonlar",
+        paragraphs: [
+          "Electron ile tek kod tabanından üç işletim sistemine dağıtım yaparız. Arayüz tarafında web ekosisteminin hızını, arka planda ise Node.js ve gerektiğinde yerel modüllerle işletim sistemi yeteneklerini kullanırız.",
+          "Yerel kaynaklara erişimi kontrollü tutarız: süreç izolasyonu, güvenli IPC kanalları ve yalnızca ihtiyaç duyulan izinler. Bu, masaüstü uygulamalarında sık görülen güvenlik açıklarını baştan önler.",
+        ],
+      },
+      {
+        heading: "Dağıtım, imzalama ve otomatik güncelleme",
+        paragraphs: [
+          "Masaüstü uygulamasının sahadaki ömrü, dağıtım ve güncelleme sürecinin ne kadar sorunsuz olduğuna bağlıdır. Kurulum paketlerini, kod imzalamayı ve otomatik güncelleme kanallarını (kararlı / test) baştan kurarız; böylece yeni sürümler kullanıcıyı yormadan yayılır.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Windows, macOS ve/veya Linux için çalışan uygulama",
+      "Kurulum paketleri ve kod imzalama yapılandırması",
+      "Otomatik güncelleme altyapısı",
+      "Donanım ve yerel sistem entegrasyonları",
+      "Backend/API bağlantısı ve dokümantasyon",
+    ],
+    technologies: [
+      "Electron",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "SQLite",
+      ".NET (gerektiğinde)",
+    ],
+    faqs: [
+      {
+        question: "Masaüstü uygulaması mı, web uygulaması mı yapmalıyız?",
+        answer:
+          "Donanım erişimi, çevrimdışı çalışma veya yoğun yerel işlem gerekmiyorsa web uygulaması genellikle daha pratiktir. Bu gereksinimler varsa masaüstü uygulaması öne çıkar. Kararı keşif aşamasında kullanım senaryolarına göre birlikte veririz.",
+      },
+      {
+        question: "Uygulama üç işletim sisteminde de çalışır mı?",
+        answer:
+          "Electron ile Windows, macOS ve Linux için ortak kod tabanından dağıtım yapılabilir. Hangi platformların hedefleneceğini ve platforma özel gereksinimleri kapsamda netleştiririz.",
+      },
+      {
+        question: "Mevcut masaüstü yazılımımızı yenileyebilir misiniz?",
+        answer:
+          "Evet. Mevcut uygulamayı inceleyip veri taşıma ve kademeli geçiş planı çıkarırız. Kullanıcıların iş akışını bozmamak için geçişi aşamalı yapmayı tercih ederiz.",
+      },
+      {
+        question: "Güncellemeler nasıl dağıtılır?",
+        answer:
+          "Otomatik güncelleme altyapısıyla yeni sürümler kullanıcıya arka planda iletilir. Kurumsal ortamlarda merkezi dağıtım gerekiyorsa buna uygun paketleme de yapılabilir.",
+      },
+    ],
+    relatedServices: ["custom-software", "backend-api", "integrations"],
+    relatedPosts: ["clean-architecture-net"],
+  },
+
+  {
+    serviceSlug: "crm",
+    urlSlug: "ozel-crm-yazilimi",
+    metaTitle: "Özel CRM Yazılımı Geliştirme",
+    metaDescription:
+      "İşinize özel CRM yazılımı: lead ve fırsat yönetimi, satış hunisi, aktivite takibi, ekip yetkileri, raporlama ve ERP/muhasebe entegrasyonu. MIRVATE.",
+    keywords: [
+      "özel CRM yazılımı",
+      "CRM geliştirme",
+      "müşteri ilişkileri yönetimi yazılımı",
+      "satış takip programı",
+      "firmaya özel CRM",
+    ],
+    h1: "Özel CRM Yazılımı Geliştirme",
+    lead: "Satış ve müşteri süreçleriniz hazır CRM’lerin kalıplarına sığmıyorsa, ekibinizin gerçekten kullanacağı, işinize özel bir CRM geliştiriyoruz. Lead’den tahsilata kadar akışı tek yerde toplarız.",
+    sections: [
+      {
+        heading: "Hazır CRM yerine neden özel CRM?",
+        paragraphs: [
+          "Hazır CRM’ler birçok ekip için iyi bir başlangıçtır. Ancak süreç özelleştikçe eklenti, kullanıcı başı lisans ve geçici çözümler birikir; ekip sistemi atlayıp tekrar tablolara döner. Özel CRM şu durumlarda anlam kazanır:",
+        ],
+        bullets: [
+          "Satış süreciniz sektörünüze özgü adımlar, onaylar veya teklif yapıları içeriyorsa.",
+          "Müşteri verisi ERP, muhasebe, e-ticaret ve destek araçları arasında dağınıksa.",
+          "Kullanıcı sayısı arttıkça lisans maliyeti öngörülemez hale geliyorsa.",
+          "Veri sahipliği ve barındırma yeri sizin için kritikse.",
+        ],
+      },
+      {
+        heading: "Özel CRM’de neler kurguluyoruz?",
+        bullets: [
+          "Lead, fırsat ve satış hunisi yönetimi",
+          "Müşteri kartı: iletişim geçmişi, teklifler, siparişler ve dokümanlar",
+          "Görev, hatırlatma ve aktivite takibi",
+          "Ekip, bölge ve rol bazlı yetkilendirme",
+          "Panolar, hedef takibi ve raporlama",
+          "E-posta, telefon ve mesajlaşma kanallarıyla entegrasyon",
+        ],
+      },
+      {
+        heading: "Mevcut sistemlerle tek veri kaynağı",
+        paragraphs: [
+          "CRM’in değeri, diğer sistemlerle ne kadar iyi konuştuğuyla doğru orantılıdır. ERP, muhasebe ve ödeme sistemleriyle çift yönlü entegrasyon kurarak müşteri, stok ve tahsilat bilgisinin tek bir doğru kaynaktan beslenmesini sağlarız.",
+          "Kapsamı aşamalı kurmayı öneririz: önce ekibin her gün kullandığı çekirdek akış, ardından otomasyonlar ve raporlar.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Süreç analizi ve CRM veri modeli",
+      "Web tabanlı CRM uygulaması (gerekirse mobil erişim)",
+      "Rol ve yetki modeli",
+      "Mevcut verilerin taşınması",
+      "ERP / muhasebe / iletişim kanalı entegrasyonları",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "REST / Webhook",
+      "RBAC",
+    ],
+    faqs: [
+      {
+        question: "Mevcut Excel veya CRM verilerimiz taşınabilir mi?",
+        answer:
+          "Evet. Mevcut verileri inceleyip temizleme ve eşleştirme kurallarını belirleriz, ardından yeni sisteme kontrollü biçimde aktarırız.",
+      },
+      {
+        question: "CRM’i mobilden kullanabilir miyiz?",
+        answer:
+          "Web arayüzü mobil tarayıcıya uyumlu tasarlanır. Saha satış ekibi için çevrimdışı çalışma gibi ihtiyaçlar varsa ayrı bir mobil uygulama da planlanabilir.",
+      },
+      {
+        question: "ERP veya muhasebe programımızla entegre olur mu?",
+        answer:
+          "Sistemin sunduğu API veya veri aktarım yöntemlerine göre entegrasyon kurarız. Entegre edilecek sistemleri ve veri akış yönlerini keşif aşamasında listeleriz.",
+      },
+      {
+        question: "Kullanıcı sayısına göre lisans ücreti var mı?",
+        answer:
+          "Özel geliştirilen CRM’de kullanıcı başı lisans modeli yoktur; yazılım sizin olur. Barındırma ve destek kapsamı projeye göre ayrıca belirlenir.",
+      },
+    ],
+    relatedServices: ["integrations", "web-saas", "b2b"],
+    relatedPosts: ["clean-architecture-net"],
+  },
+
+  {
+    serviceSlug: "b2b",
+    urlSlug: "b2b-portal-gelistirme",
+    metaTitle: "B2B Portal ve Bayi Sipariş Sistemi Geliştirme",
+    metaDescription:
+      "Bayi, tedarikçi ve kurumsal müşteri için B2B portal geliştirme: firma bazlı fiyat listesi, stok görünürlüğü, toplu sipariş ve onay akışları, ERP entegrasyonu. MIRVATE.",
+    keywords: [
+      "B2B portal geliştirme",
+      "bayi sipariş sistemi",
+      "B2B e-ticaret yazılımı",
+      "tedarikçi portalı",
+      "bayi yönetim sistemi",
+    ],
+    h1: "B2B Portal ve Bayi Sipariş Sistemi",
+    lead: "Bayilerinizin, tedarikçilerinizin ve kurumsal müşterilerinizin telefon ve e-posta yerine kendi kendine sipariş verebildiği, size özel kuralları olan B2B portalları geliştiriyoruz.",
+    sections: [
+      {
+        heading: "B2B portal hangi sorunları çözer?",
+        bullets: [
+          "Telefon, e-posta ve mesajla gelen siparişlerin elle sisteme girilmesi",
+          "Firmaya göre değişen fiyat, iskonto ve ödeme koşullarının takibi",
+          "Bayinin stok, sipariş durumu ve cari bakiyesini görememesi",
+          "Onay gerektiren siparişlerin dağınık yazışmalarla yürütülmesi",
+        ],
+      },
+      {
+        heading: "Neler kurguluyoruz?",
+        paragraphs: [
+          "B2B satış, tüketici e-ticaretinden farklı kurallarla işler. Portalı bu kurallar etrafında tasarlarız:",
+        ],
+        bullets: [
+          "Firma ve kullanıcı bazlı fiyat listeleri, iskontolar ve kampanyalar",
+          "Stok görünürlüğü, minimum sipariş ve koli/paket kuralları",
+          "Toplu sipariş, hızlı sipariş ve tekrar sipariş",
+          "Çok aşamalı onay akışları ve kredi limiti kontrolü",
+          "Cari hesap, fatura ve sipariş geçmişi görüntüleme",
+        ],
+      },
+      {
+        heading: "ERP ile senkron çalışan portal",
+        paragraphs: [
+          "B2B portalın güvenilirliği, ERP ile ne kadar tutarlı olduğuna bağlıdır. Ürün, fiyat, stok ve cari bilgilerini ERP’den alır; siparişleri doğrudan ERP’ye aktarırız. Entegrasyonu olay tabanlı ve yeniden denemeli kurarak veri kaybını önleriz.",
+          "Çok kiracılı mimariyle farklı bayi grupları veya markalar için ayrı yapılandırmalar aynı altyapı üzerinde yönetilebilir.",
+        ],
+      },
+    ],
+    deliverables: [
+      "B2B portal (web, mobil uyumlu)",
+      "Firma bazlı fiyat ve kural motoru",
+      "Onay akışları ve yönetim paneli",
+      "ERP / muhasebe entegrasyonu",
+      "Kullanıcı ve yetki yönetimi",
+    ],
+    technologies: [
+      "Next.js",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "RabbitMQ",
+      "ERP entegrasyonu",
+      "Multi-tenant",
+    ],
+    faqs: [
+      {
+        question: "B2B portal ile B2C e-ticaret sitesi arasındaki fark nedir?",
+        answer:
+          "B2B portalda fiyat, ödeme koşulu ve ürün görünürlüğü firmaya göre değişir; onay akışları, cari hesap ve toplu sipariş öne çıkar. B2C’de ise tüm ziyaretçilere açık katalog, sepet ve anlık ödeme esastır.",
+      },
+      {
+        question: "Kullandığımız ERP ile entegre olur mu?",
+        answer:
+          "ERP’nizin sunduğu API, veritabanı görünümü veya veri aktarım yöntemine göre entegrasyon tasarlarız. Hangi verilerin hangi yönde akacağını keşif aşamasında netleştiririz.",
+      },
+      {
+        question: "Bayilerimiz mobil uygulamadan sipariş verebilir mi?",
+        answer:
+          "Portal mobil tarayıcıya uyumlu tasarlanır. Saha satış ekibi veya bayiler için ayrı bir mobil uygulama gerekiyorsa aynı backend üzerinden geliştirilebilir.",
+      },
+      {
+        question: "Tedarikçi tarafı için de kullanılabilir mi?",
+        answer:
+          "Evet. Satın alma talepleri, teklif toplama ve teslimat takibi gibi tedarikçi süreçleri de aynı portal mantığıyla kurgulanabilir.",
+      },
+    ],
+    relatedServices: ["integrations", "crm", "web-saas"],
+    relatedPosts: ["clean-architecture-net"],
+  },
+
+  {
+    serviceSlug: "b2c",
+    urlSlug: "e-ticaret-yazilimi-gelistirme",
+    metaTitle: "Özel E-Ticaret ve B2C Platform Geliştirme",
+    metaDescription:
+      "Özel e-ticaret yazılımı ve B2C platform geliştirme: katalog, sepet, ödeme, üyelik, sadakat ve kampanya; web ve mobilde tutarlı müşteri deneyimi. MIRVATE.",
+    keywords: [
+      "e-ticaret yazılımı geliştirme",
+      "özel e-ticaret sitesi",
+      "B2C platform geliştirme",
+      "üyelik ve sadakat sistemi",
+      "headless e-ticaret",
+    ],
+    h1: "Özel E-Ticaret ve B2C Platform Geliştirme",
+    lead: "Hazır e-ticaret altyapılarının sınırına geldiğinizde; katalog, sepet, ödeme, üyelik ve kampanya kurgusunu markanıza özel olarak geliştiriyoruz. Web ve mobilde aynı müşteri deneyimini sunarız.",
+    sections: [
+      {
+        heading: "Özel e-ticaret ne zaman gerekir?",
+        paragraphs: [
+          "Hazır e-ticaret paketleri birçok mağaza için hızlı ve uygun maliyetli bir çözümdür. Özel geliştirme şu durumlarda öne çıkar:",
+        ],
+        bullets: [
+          "Ürün yapınız (konfigüre edilebilir ürünler, abonelik, kiralama, randevu) standart kalıplara uymuyorsa.",
+          "Kampanya, sadakat veya fiyatlandırma kurallarınız eklentilerle yönetilemeyecek kadar özelse.",
+          "Mağaza, mobil uygulama ve fiziksel satış noktası aynı müşteri ve stok verisini paylaşmalıysa.",
+          "Trafik arttıkça performans ve altyapı kontrolü kritik hale geliyorsa.",
+        ],
+      },
+      {
+        heading: "Platform bileşenleri",
+        bullets: [
+          "Katalog, arama ve filtreleme",
+          "Sepet, ödeme ve sipariş yönetimi",
+          "Üyelik, adres ve sipariş geçmişi",
+          "Kupon, kampanya ve sadakat puanı kurguları",
+          "Kargo, fatura ve stok entegrasyonları",
+          "Yönetim paneli ve satış analitiği",
+        ],
+      },
+      {
+        heading: "Performans ve arama motoru görünürlüğü",
+        paragraphs: [
+          "B2C’de sayfa hızı doğrudan dönüşümü etkiler. Next.js ile sunucu tarafı render, önbellekleme ve görsel optimizasyonu kullanarak hızlı ve arama motoru dostu vitrinler kurarız. Ürün sayfalarında yapılandırılmış veri ve doğru meta yapısı baştan planlanır.",
+          "Vitrin ile iş mantığını ayıran (headless) bir mimari, aynı backend’i web, mobil uygulama ve diğer satış kanallarında kullanmanızı sağlar.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Web vitrini ve müşteri hesabı",
+      "Ödeme, kargo ve fatura entegrasyonları",
+      "Kampanya ve sadakat kurguları",
+      "Yönetim paneli ve raporlama",
+      "Opsiyonel: aynı backend’e bağlı mobil uygulama",
+    ],
+    technologies: [
+      "Next.js",
+      "React Native",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "Ödeme ağ geçitleri",
+      "Headless mimari",
+    ],
+    faqs: [
+      {
+        question: "Hazır e-ticaret altyapısından geçiş yapabilir miyiz?",
+        answer:
+          "Evet. Ürün, müşteri ve sipariş verilerini taşıyarak, URL yapısını ve arama motoru sıralamalarını koruyacak yönlendirmelerle kontrollü bir geçiş planlarız.",
+      },
+      {
+        question: "Mobil uygulama da gerekiyor mu?",
+        answer:
+          "Zorunlu değil. Mobil uyumlu bir web vitrini çoğu başlangıç için yeterlidir. Sadakat, bildirim veya tekrar satın alma önemliyse aynı backend’e bağlı mobil uygulama eklenebilir.",
+      },
+      {
+        question: "Hangi ödeme sistemleriyle çalışıyorsunuz?",
+        answer:
+          "Stripe, İyzico ve benzeri ödeme ağ geçitleriyle entegrasyon kuruyoruz. Seçim, hedef pazar ve iş modelinize göre birlikte yapılır.",
+      },
+      {
+        question: "Yüksek trafik dönemlerinde site yavaşlar mı?",
+        answer:
+          "Önbellekleme, ölçeklenebilir altyapı ve yük testleriyle kampanya dönemlerine hazırlık yaparız. Beklenen trafik profilini kapsamda birlikte değerlendiririz.",
+      },
+    ],
+    relatedServices: ["payments", "mobile", "web-saas"],
+    relatedPosts: ["react-native-performance"],
+  },
+
+  {
+    serviceSlug: "payments",
+    urlSlug: "odeme-sistemi-entegrasyonu",
+    metaTitle: "Ödeme Sistemi Entegrasyonu ve FinTek Yazılım",
+    metaDescription:
+      "Stripe, İyzico ve benzeri ödeme ağ geçitleriyle güvenli ödeme entegrasyonu: tahsilat, abonelik, iade, mutabakat ve faturalama altyapısı. MIRVATE.",
+    keywords: [
+      "ödeme sistemi entegrasyonu",
+      "sanal POS entegrasyonu",
+      "İyzico entegrasyonu",
+      "Stripe entegrasyonu",
+      "abonelik ödeme sistemi",
+    ],
+    h1: "Ödeme Sistemi Entegrasyonu ve FinTek Yazılım",
+    lead: "Tek seferlik tahsilattan aboneliğe, iadeden mutabakata kadar ödeme akışlarınızı güvenli ve izlenebilir şekilde kuruyoruz. Ödeme altyapısını ürününüzün geri kalanıyla birlikte tasarlarız.",
+    sections: [
+      {
+        heading: "Hangi ödeme senaryolarını kuruyoruz?",
+        bullets: [
+          "Kart ile tek seferlik tahsilat ve 3D Secure akışları",
+          "Abonelik, deneme süresi ve plan değişikliği",
+          "Kayıtlı kart ve tekrarlayan ödemeler",
+          "Kısmi / tam iade ve iptal süreçleri",
+          "Pazar yeri senaryolarında alt üye işyeri ve ödeme bölüştürme",
+          "Fatura oluşturma ve muhasebe entegrasyonu",
+        ],
+      },
+      {
+        heading: "Güvenilirlik: ödeme akışında hata payı yok",
+        paragraphs: [
+          "Ödeme sistemlerinde en kritik konu, ağ kesintisi veya zaman aşımında bile çift tahsilat ya da kayıp sipariş oluşmamasıdır. İdempotent istekler, webhook doğrulaması ve olay tabanlı durum yönetimiyle her ödemenin son durumunu güvenle izleriz.",
+          "Ödeme sağlayıcısı ile kendi kayıtlarınız arasındaki farkları yakalayan mutabakat süreçleri kurarak finans ekibinin elle kontrol yükünü azaltırız.",
+        ],
+      },
+      {
+        heading: "Güvenlik ve uyumluluk",
+        paragraphs: [
+          "Kart verisini kendi sunucularınızda tutmadan, ödeme sağlayıcısının güvenli bileşenleri ve tokenizasyon ile çalışırız. Bu yaklaşım, PCI DSS kapsamını daraltır ve güvenlik riskini azaltır. Yasal ve sağlayıcıya özgü gereksinimleri proje başında birlikte değerlendiririz.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Ödeme akışı tasarımı ve durum modeli",
+      "Ödeme sağlayıcısı entegrasyonu (tahsilat, iade, abonelik)",
+      "Webhook işleme ve mutabakat altyapısı",
+      "Faturalama / muhasebe entegrasyonu",
+      "Test senaryoları ve izleme",
+    ],
+    technologies: [
+      "Stripe",
+      "İyzico",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "Webhook",
+      "RabbitMQ",
+    ],
+    faqs: [
+      {
+        question: "Hangi ödeme sağlayıcısını seçmeliyiz?",
+        answer:
+          "Hedef pazar, para birimleri, iş modeli (tek seferlik, abonelik, pazar yeri) ve komisyon yapısına göre değişir. Seçenekleri ihtiyaçlarınıza göre karşılaştırıp birlikte karar veririz.",
+      },
+      {
+        question: "Kart bilgileri bizim sunucumuzda tutulur mu?",
+        answer:
+          "Hayır. Kart verisini ödeme sağlayıcısının güvenli bileşenleri üzerinden alır, yalnızca token ile çalışırız. Böylece hassas veri sizin sistemlerinizde saklanmaz.",
+      },
+      {
+        question: "Mevcut sistemimize abonelik ekleyebilir misiniz?",
+        answer:
+          "Evet. Mevcut kullanıcı ve ürün yapınızı inceleyip planlar, deneme süresi, yenileme ve başarısız ödeme senaryolarını kapsayan bir abonelik altyapısı ekleriz.",
+      },
+      {
+        question: "Birden fazla ödeme sağlayıcısı kullanılabilir mi?",
+        answer:
+          "Evet. Ödeme katmanını sağlayıcıdan bağımsız tasarlayarak birden fazla sağlayıcıyı birlikte kullanmak veya ileride sağlayıcı değiştirmek mümkün olur.",
+      },
+    ],
+    relatedServices: ["backend-api", "b2c", "integrations"],
+    relatedPosts: ["clean-architecture-net"],
+  },
+
+  {
+    serviceSlug: "cloud-devops",
+    urlSlug: "bulut-devops-hizmetleri",
+    metaTitle: "Bulut ve DevOps Hizmetleri (Docker, Kubernetes, CI/CD)",
+    metaDescription:
+      "Docker, Kubernetes ve CI/CD ile güvenilir dağıtım altyapısı: otomatik test ve yayın, ortam yönetimi, izleme ve gözlemlenebilirlik. MIRVATE ile bulut ve DevOps.",
+    keywords: [
+      "DevOps hizmetleri",
+      "bulut altyapı kurulumu",
+      "Kubernetes danışmanlığı",
+      "CI/CD kurulumu",
+      "Docker altyapısı",
+    ],
+    h1: "Bulut ve DevOps Hizmetleri",
+    lead: "Kodun geliştirici bilgisayarından canlı ortama güvenle ve tekrarlanabilir şekilde ulaşması için dağıtım hatlarını, altyapıyı ve izleme sistemlerini kuruyoruz.",
+    sections: [
+      {
+        heading: "DevOps tarafında neler yapıyoruz?",
+        bullets: [
+          "Uygulamaların Docker ile konteynerleştirilmesi",
+          "CI/CD hatları: otomatik derleme, test ve yayın",
+          "Kubernetes veya sade konteyner altyapısı kurulumu",
+          "Test, ön üretim ve canlı ortamların ayrıştırılması",
+          "Gizli anahtar ve yapılandırma yönetimi",
+          "Yedekleme ve felaket kurtarma planı",
+        ],
+      },
+      {
+        heading: "İhtiyaca göre doğru altyapı",
+        paragraphs: [
+          "Her proje için Kubernetes gerekmez. Küçük ve orta ölçekli ürünlerde tek sunucuda Docker Compose veya yönetilen bir platform çoğu zaman daha verimli ve ucuzdur. Ölçek, ekip yapısı ve erişilebilirlik hedefleri gerektirdiğinde orkestrasyona geçeriz.",
+          "Altyapıyı kod olarak tanımlayarak ortamların tekrar üretilebilir olmasını sağlarız; böylece bir sunucunun nasıl kurulduğu tek bir kişinin hafızasına bağlı kalmaz.",
+        ],
+      },
+      {
+        heading: "Gözlemlenebilirlik ve güvenli yayın",
+        paragraphs: [
+          "Metrik, log ve iz (trace) toplayan bir gözlemlenebilirlik altyapısıyla sorunları kullanıcılar fark etmeden yakalarız. Uyarı kuralları gerçek iş etkisine göre tanımlanır.",
+          "Kademeli yayın ve hızlı geri alma stratejileriyle yeni sürümlerin riskini azaltır, kesintisiz dağıtımı hedefleriz.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Dockerfile ve konteyner yapılandırmaları",
+      "CI/CD hattı (derleme, test, yayın)",
+      "Ortam yapılandırması ve gizli anahtar yönetimi",
+      "İzleme, loglama ve uyarı kurulumu",
+      "Altyapı ve operasyon dokümantasyonu",
+    ],
+    technologies: [
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+      "Nginx",
+      "Prometheus / Grafana",
+      "Linux",
+    ],
+    faqs: [
+      {
+        question: "Kubernetes’e ihtiyacımız var mı?",
+        answer:
+          "Çoğu zaman başlangıçta yok. Trafik, servis sayısı ve erişilebilirlik hedefleri gerektirmiyorsa daha sade bir altyapı hem ucuz hem de yönetimi kolaydır. İhtiyacı birlikte değerlendirip doğru ölçeği öneririz.",
+      },
+      {
+        question: "Mevcut sunucularımızı devralabilir misiniz?",
+        answer:
+          "Evet. Mevcut altyapıyı inceleyip güvenlik, yedekleme ve dağıtım risklerini raporlar, ardından kademeli bir iyileştirme planı uygularız.",
+      },
+      {
+        question: "Hangi bulut sağlayıcılarıyla çalışıyorsunuz?",
+        answer:
+          "Konteyner tabanlı yaklaşım sayesinde farklı bulut sağlayıcılarında ve kendi sunucularınızda (VPS / on-premise) çalışabiliriz. Seçimi maliyet, veri konumu ve ihtiyaçlara göre birlikte yaparız.",
+      },
+      {
+        question: "Yalnızca CI/CD kurulumu yaptırabilir miyim?",
+        answer:
+          "Evet. Mevcut projeniz için yalnızca otomatik derleme, test ve yayın hattının kurulması ayrı bir iş olarak alınabilir.",
+      },
+    ],
+    relatedServices: ["backend-api", "web-saas", "integrations"],
+    relatedPosts: ["kubernetes-observability"],
+  },
+
+  {
+    serviceSlug: "integrations",
+    urlSlug: "sistem-entegrasyonu-otomasyon",
+    metaTitle: "Sistem Entegrasyonu ve İş Süreci Otomasyonu",
+    metaDescription:
+      "ERP, muhasebe, e-ticaret, ödeme ve pazarlama araçları arasında API ve olay tabanlı sistem entegrasyonu; tekrarlayan işler için iş süreci otomasyonu. MIRVATE.",
+    keywords: [
+      "sistem entegrasyonu",
+      "ERP entegrasyonu",
+      "API entegrasyonu",
+      "iş süreci otomasyonu",
+      "muhasebe entegrasyonu",
+    ],
+    h1: "Sistem Entegrasyonu ve Otomasyon",
+    lead: "Kullandığınız sistemler birbiriyle konuşmuyorsa ekibiniz veri taşıyıcıya dönüşür. ERP, muhasebe, e-ticaret, ödeme ve pazarlama araçları arasında güvenilir veri köprüleri kurarak tekrarlayan işleri otomatikleştiriyoruz.",
+    sections: [
+      {
+        heading: "Entegrasyon ihtiyacının işaretleri",
+        bullets: [
+          "Siparişler, faturalar veya stok bilgileri sistemler arasında elle aktarılıyorsa",
+          "Aynı müşteri bilgisi birden fazla yerde farklı tutuluyorsa",
+          "Raporlar için her ay birden çok kaynaktan veri derleniyorsa",
+          "Bir sistemdeki gecikme veya hata diğerlerine sessizce yayılıyorsa",
+        ],
+      },
+      {
+        heading: "Nasıl entegre ediyoruz?",
+        paragraphs: [
+          "Her sistemin sunduğu imkanlara göre REST/SOAP API’ler, webhook’lar veya dosya tabanlı aktarımlar kullanırız. Birden fazla sistemin birlikte çalıştığı senaryolarda RabbitMQ gibi mesajlaşma araçlarıyla olay tabanlı bir yapı kurarak sistemleri birbirine sıkı sıkıya bağlamaktan kaçınırız.",
+          "Hata durumları baştan tasarlanır: yeniden deneme, sıraya alma, çift kayıt önleme ve başarısız işlemlerin görünür biçimde raporlanması.",
+        ],
+      },
+      {
+        heading: "İş süreci otomasyonu",
+        paragraphs: [
+          "Entegrasyon kurulduktan sonra, tekrarlayan iş adımlarını otomatikleştirmek kolaylaşır: sipariş onayında fatura oluşturma, stok eşiğinde bildirim, ödeme gecikmesinde hatırlatma gibi. Otomasyon kurallarını ekibinizin gerçek iş akışına göre birlikte tanımlarız.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Sistem ve veri akış haritası",
+      "Entegrasyon servisleri ve API bağlantıları",
+      "Hata yönetimi, yeniden deneme ve izleme",
+      "Otomasyon kuralları ve bildirimler",
+      "Entegrasyon dokümantasyonu",
+    ],
+    technologies: [
+      "RabbitMQ",
+      "REST / SOAP",
+      "Webhook",
+      "ASP.NET Core",
+      "Background jobs",
+      "ERP / Muhasebe",
+    ],
+    faqs: [
+      {
+        question: "Hangi ERP ve muhasebe programlarıyla entegrasyon yapabilirsiniz?",
+        answer:
+          "Entegrasyon, sistemin sunduğu API, veritabanı erişimi veya veri aktarım yöntemlerine bağlıdır. Kullandığınız sistemleri keşif aşamasında inceleyip uygulanabilir yöntemi birlikte belirleriz.",
+      },
+      {
+        question: "Entegrasyon bozulursa ne olur?",
+        answer:
+          "Başarısız işlemler kaybolmaz; sıraya alınır, yeniden denenir ve gerektiğinde ilgili kişilere bildirilir. İzleme panelleriyle entegrasyonların durumu görünür tutulur.",
+      },
+      {
+        question: "API’si olmayan bir sistemle entegrasyon mümkün mü?",
+        answer:
+          "Çoğu durumda dosya aktarımı, veritabanı görünümü veya e-posta tabanlı yöntemlerle çözüm üretilebilir. Güvenlik ve bakım açısından en uygun yolu birlikte değerlendiririz.",
+      },
+      {
+        question: "Hazır otomasyon araçları yerine neden özel entegrasyon?",
+        answer:
+          "Basit akışlar için hazır araçlar yeterli olabilir. İşlem hacmi, iş kurallarının karmaşıklığı veya hata yönetimi gereksinimi arttığında özel entegrasyon daha güvenilir ve öngörülebilir maliyetli olur.",
+      },
+    ],
+    relatedServices: ["backend-api", "crm", "b2b"],
+    relatedPosts: ["clean-architecture-net", "kubernetes-observability"],
+  },
+
+  {
+    serviceSlug: "product-assembly",
+    urlSlug: "elektronik-urun-montaji",
+    metaTitle: "Elektronik Ürün Montajı ve Entegrasyonu",
+    metaDescription:
+      "Elektronik kartların mekanik parçalar, kablolama ve kullanıcı arayüzüyle birleştirilmesi: montaj planı, kablo demeti, fonksiyonel test ve kalite kontrol. MIRVATE.",
+    keywords: [
+      "elektronik ürün montajı",
+      "elektronik montaj",
+      "kablo demeti montajı",
+      "prototip montajı",
+      "fonksiyonel test",
+    ],
+    h1: "Elektronik Ürün Montajı",
+    lead: "Dizgisi tamamlanmış elektronik kartları; kutu, kablolama, ekran, buton ve konnektörlerle çalışan bir ürüne dönüştürüyoruz. Montaj sırasını, test adımlarını ve kalite kontrolünü kapsamla birlikte planlarız.",
+    sections: [
+      {
+        heading: "Montaj kapsamı",
+        bullets: [
+          "Kartların mekanik kutuya veya şasiye yerleştirilmesi",
+          "Kablo demetleri ve konnektör bağlantıları",
+          "Ekran, buton, sensör ve kullanıcı arayüzü bileşenlerinin entegrasyonu",
+          "Firmware yükleme ve cihaz yapılandırması",
+          "Fonksiyonel test ve kalite kontrol",
+          "Etiketleme ve paketleme hazırlığı",
+        ],
+      },
+      {
+        heading: "Montaja uygun tasarım",
+        paragraphs: [
+          "Montaj maliyetinin ve hata oranının büyük kısmı tasarım aşamasında belirlenir. Kartı ve mekanik yapıyı tasarlarken konnektör yerleşimini, kablo yollarını, montaj sırasını ve servis erişimini de hesaba katarız (DFA).",
+          "Kartı tasarlayan, firmware’i yazan ve montajı planlayan ekibin aynı olması; parçaların birbirine uymaması gibi sürprizleri prototip aşamasında yakalamayı sağlar.",
+        ],
+      },
+      {
+        heading: "Test ve kalite kontrol",
+        paragraphs: [
+          "Her ürün için fonksiyonel test adımlarını ve kabul kriterlerini birlikte tanımlarız. Gerektiğinde test düzenekleri ve test yazılımı hazırlayarak üretilen her cihazın aynı kontrollerden geçmesini sağlarız. Montaj ve test notları, sonraki revizyonlar için geri bildirim olarak kullanılır.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Montaj talimatı ve montaj sırası",
+      "Kablo demeti ve bağlantı dokümantasyonu",
+      "Montajı tamamlanmış prototip veya düşük adetli ürün",
+      "Fonksiyonel test prosedürü ve test sonuçları",
+      "Revizyon ve iyileştirme önerileri",
+    ],
+    technologies: [
+      "Mekanik entegrasyon",
+      "Kablo demeti",
+      "Firmware yükleme",
+      "Fonksiyonel test",
+      "DFA",
+      "Kalite kontrol",
+    ],
+    faqs: [
+      {
+        question: "Kartları başka bir firmada tasarlattık, montajını yapabilir misiniz?",
+        answer:
+          "Evet. Mevcut kart ve mekanik dokümantasyonu inceleyip montaj planını çıkarırız. Montajı zorlaştıran noktalar varsa revizyon önerilerimizi paylaşırız.",
+      },
+      {
+        question: "Prototip ve düşük adetli montaj yapıyor musunuz?",
+        answer:
+          "Evet. Prototip ve düşük adetli montaj, ürün doğrulama aşamasında sık ihtiyaç duyulan bir adımdır. Adet ve zamanlama projeye göre planlanır.",
+      },
+      {
+        question: "Mekanik kutu tasarımı da dahil mi?",
+        answer:
+          "Kutu ve mekanik parça ihtiyacını kapsamda birlikte değerlendiririz. Mekanik tasarım ve üretim gerektiğinde ilgili ortaklarla koordinasyon sağlanır.",
+      },
+      {
+        question: "Montaj sonrası test nasıl yapılır?",
+        answer:
+          "Birlikte tanımladığımız fonksiyonel test adımları her cihaza uygulanır. Gerekirse test sürecini hızlandırmak için test düzeneği ve test yazılımı hazırlanır.",
+      },
+    ],
+    relatedServices: ["pcb-assembly", "electronics-design", "product-rd"],
+    relatedPosts: ["pcb-tasarim-sureci"],
+  },
+
+  {
+    serviceSlug: "engineering-consulting",
+    urlSlug: "muhendislik-danismanligi",
+    metaTitle: "Elektronik ve Yazılım Mühendislik Danışmanlığı",
+    metaDescription:
+      "Mevcut elektronik kart, firmware veya yazılım mimarinizin teknik değerlendirmesi: fizibilite, tasarım incelemesi, maliyet ve üretime hazırlık, iyileştirme yol haritası. MIRVATE.",
+    keywords: [
+      "mühendislik danışmanlığı",
+      "elektronik tasarım danışmanlığı",
+      "teknik fizibilite",
+      "PCB tasarım incelemesi",
+      "yazılım mimarisi danışmanlığı",
+    ],
+    h1: "Mühendislik Danışmanlığı",
+    lead: "Mevcut ürününüzün elektronik, firmware veya yazılım tarafını bağımsız bir gözle inceliyor; riskleri, maliyet iyileştirme fırsatlarını ve üretime hazırlık durumunu netleştiriyoruz.",
+    sections: [
+      {
+        heading: "Hangi durumlarda danışmanlık alınır?",
+        bullets: [
+          "Yeni bir ürüne başlamadan önce teknik fizibilite ve yaklaşım seçimi",
+          "Prototipte çözülemeyen kararsızlık, ısınma veya haberleşme sorunları",
+          "Seri üretime geçmeden önce tasarım ve maliyet incelemesi",
+          "Tedarik sorunu yaşanan bileşenler için alternatif arayışı",
+          "Devralınan bir kod tabanının veya donanımın durumunu anlama",
+        ],
+      },
+      {
+        heading: "Değerlendirme süreci",
+        paragraphs: [
+          "Önce ürünün hedeflerini ve mevcut durumunu dinleriz. Ardından şema, PCB, firmware veya yazılım mimarisini inceler; gerekiyorsa ölçüm ve testlerle bulguları doğrularız.",
+          "Sonuçta somut bulgular, önceliklendirilmiş riskler ve uygulanabilir öneriler içeren bir rapor paylaşırız. Önerilerin uygulanmasını isterseniz kendi ekibinizle veya bizimle devam edebilirsiniz.",
+        ],
+      },
+      {
+        heading: "Yazılım ve donanımı birlikte değerlendirmek",
+        paragraphs: [
+          "Birçok sorun donanım ile yazılımın kesiştiği yerde ortaya çıkar: güç tüketimi, zamanlama, haberleşme hataları gibi. Hem elektronik hem de yazılım tarafında deneyimli bir ekip olarak sorunu tek bir katmana yüklemeden, sistem bütününde ele alırız.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Teknik inceleme raporu ve bulgular",
+      "Önceliklendirilmiş risk listesi",
+      "Maliyet ve üretime hazırlık önerileri",
+      "Alternatif bileşen veya mimari önerileri",
+      "İyileştirme yol haritası",
+    ],
+    technologies: [
+      "Şema / PCB incelemesi",
+      "Firmware incelemesi",
+      "Yazılım mimarisi",
+      "Ölçüm ve test",
+      "DFM / DFA",
+      "Fizibilite",
+    ],
+    faqs: [
+      {
+        question: "Danışmanlık sonrasında geliştirmeyi de üstlenir misiniz?",
+        answer:
+          "İsterseniz evet. Ancak zorunlu değildir; rapordaki önerileri kendi ekibinizle veya başka bir ekiple de uygulayabilirsiniz.",
+      },
+      {
+        question: "İnceleme için hangi dokümanlar gerekir?",
+        answer:
+          "Elinizde ne varsa onunla başlarız: şema ve PCB dosyaları, BOM, firmware veya yazılım kaynak kodu, test sonuçları ve bilinen sorunların listesi. Eksikleri ilk görüşmede birlikte belirleriz.",
+      },
+      {
+        question: "Gizlilik nasıl sağlanıyor?",
+        answer:
+          "İnceleme öncesinde karşılıklı gizlilik sözleşmesi (NDA) imzalayabiliriz. Paylaşılan tasarım ve kaynak kodlar yalnızca inceleme amacıyla kullanılır.",
+      },
+      {
+        question: "Sadece yazılım veya sadece donanım için danışmanlık alabilir miyim?",
+        answer:
+          "Evet. Kapsamı ihtiyacınıza göre yalnızca elektronik, yalnızca firmware veya yalnızca yazılım mimarisiyle sınırlandırabiliriz.",
+      },
+    ],
+    relatedServices: ["electronics-design", "embedded-software", "product-rd"],
+    relatedPosts: ["stm32-esp32-secimi", "pcb-tasarim-sureci"],
+  },
 ];
 
 const BY_URL_SLUG = new Map(SERVICE_PAGES.map((p) => [p.urlSlug, p]));
